@@ -10,7 +10,7 @@ H0 Preparación ([plan](H00.md)).
 |---|---|
 | T1 Base del repositorio | Terminada, pendiente de revisión del usuario |
 | T2 CLAUDE.md, reglas y permisos | Terminada; el usuario debe confirmar los permisos |
-| T3 Solución y Pos.Server | Pendiente |
+| T3 Solución y Pos.Server | Terminada |
 | T4 Prueba de arquitectura | Pendiente |
 | T5 PostgreSQL 18 local | Pendiente |
 | T6 CI | Pendiente |
@@ -18,7 +18,7 @@ H0 Preparación ([plan](H00.md)).
 
 ## Tarea en curso
 
-Ninguna. Siguiente: T3.
+Ninguna. Siguiente: T4.
 
 ## Acciones del usuario
 
