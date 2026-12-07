@@ -8,7 +8,7 @@ H1 Base: **en construcción** ([plan](H01.md)). H0 aceptado y etiquetado `h00` (
 
 ## Tarea en curso
 
-T1 Kernel, en la rama `h01/kernel`. T0 integrada.
+T1 Kernel: lista en la rama `h01/kernel`, por integrar. T0 integrada. Siguiente: T2 Persistencia base.
 
 ## Acciones del usuario
 
