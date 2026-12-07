@@ -46,7 +46,7 @@ Se evitan F5, F11 y F12 por el navegador. El foco vuelve siempre al campo de lec
 
 ### A01 Ingreso
 - **Nodo:** C, S (PC, T) · **Permiso:** —
-- **Datos:** usuario, contraseña.
+- **Datos:** usuario, contraseña; ubicación, solo en un equipo sin registrar de un nodo con varias (D166).
 - **Validaciones:** bloqueo por intentos fallidos; usuario activo.
 
 ### A02 Cambio de cajero y bloqueo de pantalla

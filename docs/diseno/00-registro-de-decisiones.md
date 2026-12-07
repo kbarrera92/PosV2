@@ -168,6 +168,10 @@
 | D160 | Plan de construcción | Documento 11 aprobado |
 | D161 | Entorno de desarrollo | Windows nativo, sin trabajar en WSL; Docker Desktop para PostgreSQL y pruebas |
 | D162 | Permisos de Claude Code | Se deniegan además `git merge`, `git commit --amend` y la lectura de `.env` por consola (amplía D153) |
+| D163 | Arranque de una instalación | El comando `Pos.Server setup` crea empresa, nodo `SINGLE`, una ubicación y el primer Administrador; la contraseña se digita por consola, nunca como argumento. El documento 13 lo adopta o lo reemplaza |
+| D164 | Parámetros de seguridad en H1 | `security.lockout` y `security.idle_lock` usan valores fijos del sistema hasta construir el módulo rules: bloqueo de 15 minutos tras 5 intentos fallidos y expiración tras 10 minutos de inactividad |
+| D165 | Migraciones y roles de base de datos | El comando `Pos.Server migrate` aplica las migraciones con el rol propietario y crea el rol `pos_app`, sin UPDATE ni DELETE en auditoría. El servidor usa `pos_app` y no migra |
+| D166 | Ubicación de la sesión | En un equipo registrado, la del equipo. Sin registrar, la única del nodo; si hay varias, el usuario elige al ingresar entre las que sus roles permiten |
 
 ## Pendientes
 
