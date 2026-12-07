@@ -11,14 +11,14 @@ H0 Preparación ([plan](H00.md)).
 | T1 Base del repositorio | Terminada, pendiente de revisión del usuario |
 | T2 CLAUDE.md, reglas y permisos | Terminada; el usuario debe confirmar los permisos |
 | T3 Solución y Pos.Server | Terminada |
-| T4 Prueba de arquitectura | Pendiente |
+| T4 Prueba de arquitectura | Terminada |
 | T5 PostgreSQL 18 local | Pendiente |
 | T6 CI | Pendiente |
 | T7 Cierre | Pendiente |
 
 ## Tarea en curso
 
-Ninguna. Siguiente: T4.
+Ninguna. Siguiente: T5 (requiere Docker Desktop en ejecución).
 
 ## Acciones del usuario
 
