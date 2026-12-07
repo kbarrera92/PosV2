@@ -1,0 +1,24 @@
+# Base de datos de desarrollo. No es la instalación del cliente (documento 13).
+name: pos
+
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: ${POS_PG_DB:-pos}
+      POSTGRES_USER: ${POS_PG_USER:-pos}
+      POSTGRES_PASSWORD: ${POS_PG_PASSWORD:?Copia .env.example a .env y define POS_PG_PASSWORD}
+    ports:
+      # Solo la máquina local (doc 06 §5)
+      - "127.0.0.1:${POS_PG_PORT:-5432}:5432"
+    volumes:
+      # Desde PostgreSQL 18 la imagen guarda los datos bajo /var/lib/postgresql
+      - pos-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pos-pgdata:

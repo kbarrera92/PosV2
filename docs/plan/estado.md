@@ -12,17 +12,17 @@ H0 Preparación ([plan](H00.md)).
 | T2 CLAUDE.md, reglas y permisos | Terminada; el usuario debe confirmar los permisos |
 | T3 Solución y Pos.Server | Terminada |
 | T4 Prueba de arquitectura | Terminada |
-| T5 PostgreSQL 18 local | Pendiente |
+| T5 PostgreSQL 18 local | Terminada |
 | T6 CI | Pendiente |
 | T7 Cierre | Pendiente |
 
 ## Tarea en curso
 
-Ninguna. Siguiente: T5 (requiere Docker Desktop en ejecución).
+Ninguna. Siguiente: T6.
 
 ## Acciones del usuario
 
-- Iniciar Docker Desktop antes de T5.
+- Crear `.env` desde `.env.example` (ver "Comandos" en `CLAUDE.md`).
 - Proteger `main` en GitHub (documento 11 §6.3).
 - En paralelo (documento 11 §12): agendar al contador, pedir régimen y copia de la base, listar equipos e impresoras.
 
