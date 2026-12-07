@@ -199,7 +199,7 @@ No se usan `CLAUDE.md` anidados al inicio.
 | `.claude/settings.json` | Valor |
 |---|---|
 | Modo inicial | `plan` |
-| Denegar | `git push`, `gh pr`, `git reset --hard`, `git rebase`; lectura de `.env` y secretos |
+| Denegar | `git push`, `gh pr`, `git reset --hard`, `git rebase`, `git merge`, `git commit --amend`; lectura de `.env` y secretos, también por consola (`cat`, `Get-Content`) para `.env` |
 | Permitir sin preguntar | `dotnet build/test/format`, `git status/diff/log/add/commit` |
 
 - En Windows, cada regla de comandos se escribe dos veces: `Bash(…)` y `PowerShell(…)`.
