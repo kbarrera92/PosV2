@@ -18,10 +18,6 @@ Ninguna. Antes de construir H1 se redacta `docs/plan/H01.md` y se aprueba.
 - Confirmar que `main` quedó protegida en GitHub (documento 11 §6.3).
 - En paralelo (documento 11 §12): agendar al contador, pedir régimen y copia de la base, listar equipos e impresoras.
 
-## Por decidir
-
-- Agregar o no a la lista de denegados de `.claude/settings.json`: `git merge`, `git commit --amend` y la lectura de `.env` por consola. Sin decisión, los permisos quedan como los aprobó D153.
-
 ## A vigilar en H1
 
 - Al crear el primer módulo, comprobar que queda en `src/Modules/<Modulo>/`: la prueba de arquitectura solo revisa esa carpeta.
