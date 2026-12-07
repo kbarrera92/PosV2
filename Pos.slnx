@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Host/">
+    <Project Path="src/Host/Pos.Server/Pos.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pos.Architecture.Tests/Pos.Architecture.Tests.csproj" />
+    <Project Path="tests/Pos.Integration.Tests/Pos.Integration.Tests.csproj" />
+  </Folder>
+</Solution>

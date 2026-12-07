@@ -1,0 +1,46 @@
+# Salida de compilación y herramientas .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+publish/
+artifacts/
+
+# Secretos
+.env
+.env.*
+!.env.example
+secrets/
+*.pfx
+*.p12
+*.pem
+*.key
+*.pvk
+*.snk
+*.jks
+*.keystore
+appsettings.*.local.json
+
+# Datos del cliente (nunca en el repositorio)
+/local/
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.mdf
+*.ldf
+*.mdb
+*.accdb
+*.fdb
+*.db
+*.sqlite
+
+# Registros de ejecución
+*.log
+/logs/
+
+# Configuración personal de Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
