@@ -167,6 +167,7 @@
 | D159 | Detalles del modelo | `org.document_series`; promoción nunca bajo cero; descuento = total a precio base redondeado menos total |
 | D160 | Plan de construcción | Documento 11 aprobado |
 | D161 | Entorno de desarrollo | Windows nativo, sin trabajar en WSL; Docker Desktop para PostgreSQL y pruebas |
+| D162 | Permisos de Claude Code | Se deniegan además `git merge`, `git commit --amend` y la lectura de `.env` por consola (amplía D153) |
 
 ## Pendientes
 

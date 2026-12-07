@@ -4,27 +4,23 @@
 
 ## Hito actual
 
-H0 Preparación ([plan](H00.md)).
+H0 Preparación: **aceptado** ([plan y cierre](H00.md)).
 
-| Tarea | Estado |
-|---|---|
-| T1 Base del repositorio | Terminada, pendiente de revisión del usuario |
-| T2 CLAUDE.md, reglas y permisos | Terminada; el usuario debe confirmar los permisos |
-| T3 Solución y Pos.Server | Terminada |
-| T4 Prueba de arquitectura | Terminada |
-| T5 PostgreSQL 18 local | Terminada |
-| T6 CI | Escrita; falta verla en verde en el PR |
-| T7 Cierre | Pendiente |
+Siguiente: H1 Base (org, identity, permisos, auditoría, outbox, marco Blazor; documento 11 §3).
 
 ## Tarea en curso
 
-Ninguna. Siguiente: push y PR del usuario; después T7.
+Ninguna. Antes de construir H1 se redacta `docs/plan/H01.md` y se aprueba.
 
 ## Acciones del usuario
 
-- Crear `.env` desde `.env.example` (ver "Comandos" en `CLAUDE.md`).
-- Proteger `main` en GitHub (documento 11 §6.3).
+- Integrar el cierre de H0 y etiquetar `h00`.
+- Confirmar que `main` quedó protegida en GitHub (documento 11 §6.3).
 - En paralelo (documento 11 §12): agendar al contador, pedir régimen y copia de la base, listar equipos e impresoras.
+
+## A vigilar en H1
+
+- Al crear el primer módulo, comprobar que queda en `src/Modules/<Modulo>/`: la prueba de arquitectura solo revisa esa carpeta.
 
 ## Pendientes abiertos
 
