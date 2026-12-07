@@ -4,19 +4,20 @@
 
 ## Hito actual
 
-H0 Preparación: **aceptado** ([plan y cierre](H00.md)).
-
-Siguiente: H1 Base (org, identity, permisos, auditoría, outbox, marco Blazor; documento 11 §3).
+H1 Base: **en construcción** ([plan](H01.md)). H0 aceptado y etiquetado `h00` ([plan y cierre](H00.md)).
 
 ## Tarea en curso
 
-Ninguna. Antes de construir H1 se redacta `docs/plan/H01.md` y se aprueba.
+T0 Documentos: lista en la rama `h01/plan`, por integrar. Siguiente: T1 Kernel (rama `h01/kernel`).
 
 ## Acciones del usuario
 
-- Integrar el cierre de H0 y etiquetar `h00`.
-- Confirmar que `main` quedó protegida en GitHub (documento 11 §6.3).
+- Revisar e integrar la rama `h01/plan`.
 - En paralelo (documento 11 §12): agendar al contador, pedir régimen y copia de la base, listar equipos e impresoras.
+
+## Preguntas abiertas de H1
+
+En [H01.md](H01.md): dos antes de T7 y una antes de T9.
 
 ## A vigilar en H1
 

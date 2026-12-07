@@ -31,7 +31,7 @@ Estado: **aprobado**; consolidado con los documentos 05 a 12 (2026-12-07). Model
 | identity.role / permission / role_permission | role.is_system; permission.code |
 | identity.user_role | user_id, role_id, location_id (null = todas) |
 | identity.device | location_id, name, key_hash, registered_by, revoked_at, printer_id |
-| identity.session | user_id, device_id, created_at, last_seen_at, expires_at, revoked_at |
+| identity.session | user_id, device_id, location_id, created_at, last_seen_at, expires_at, revoked_at |
 
 - El PIN permite cambiar de cajero (turno por caja), desbloquear el turno propio y que un usuario con permiso autorice en la caja de otro (`authorized_by`). Solo desde equipos registrados.
 - El catálogo de permisos es fijo (documento 12, sección 12); el rol Administrador (`is_system`) no se edita ni se elimina.
