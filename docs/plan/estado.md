@@ -13,12 +13,12 @@ H0 Preparación ([plan](H00.md)).
 | T3 Solución y Pos.Server | Terminada |
 | T4 Prueba de arquitectura | Terminada |
 | T5 PostgreSQL 18 local | Terminada |
-| T6 CI | Pendiente |
+| T6 CI | Escrita; falta verla en verde en el PR |
 | T7 Cierre | Pendiente |
 
 ## Tarea en curso
 
-Ninguna. Siguiente: T6.
+Ninguna. Siguiente: push y PR del usuario; después T7.
 
 ## Acciones del usuario
 
