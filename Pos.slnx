@@ -4,6 +4,10 @@
     <Project Path="src/Host/Pos.Server/Pos.Server.csproj" />
   </Folder>
   <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Audit/">
+    <Project Path="src/Modules/Audit/Pos.Audit.Contracts/Pos.Audit.Contracts.csproj" />
+    <Project Path="src/Modules/Audit/Pos.Audit/Pos.Audit.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Sync/">
     <Project Path="src/Modules/Sync/Pos.Sync.Contracts/Pos.Sync.Contracts.csproj" />
     <Project Path="src/Modules/Sync/Pos.Sync/Pos.Sync.csproj" />
@@ -14,6 +18,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Pos.Architecture.Tests/Pos.Architecture.Tests.csproj" />
+    <Project Path="tests/Pos.Audit.Tests/Pos.Audit.Tests.csproj" />
     <Project Path="tests/Pos.Integration.Tests/Pos.Integration.Tests.csproj" />
     <Project Path="tests/Pos.Kernel.Tests/Pos.Kernel.Tests.csproj" />
   </Folder>

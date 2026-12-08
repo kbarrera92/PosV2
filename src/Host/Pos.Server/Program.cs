@@ -1,3 +1,4 @@
+using Pos.Audit;
 using Pos.Kernel.Ids;
 using Pos.Persistence;
 using Pos.Persistence.Migrations;
@@ -36,6 +37,7 @@ if (args is ["migrate", ..])
 builder.Services.AddPosPersistence(DatabaseSettings.AppConnectionString(Environment.GetEnvironmentVariable));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IIdGenerator, UuidV7Generator>();
+builder.Services.AddAuditModule();
 builder.Services.AddSyncModule();
 builder.Services.AddHealthChecks();
 

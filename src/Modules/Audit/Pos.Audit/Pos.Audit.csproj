@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- Registro de servicios -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Pos.Audit.Contracts\Pos.Audit.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Pos.Kernel\Pos.Kernel.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Pos.Persistence\Pos.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Pos.Audit.Tests" />
+    <InternalsVisibleTo Include="Pos.Integration.Tests" />
+  </ItemGroup>
+</Project>

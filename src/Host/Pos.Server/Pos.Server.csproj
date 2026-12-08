@@ -2,6 +2,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Modules\Sync\Pos.Sync\Pos.Sync.csproj" />
     <ProjectReference Include="..\..\Shared\Pos.Persistence\Pos.Persistence.csproj" />
+    <ProjectReference Include="..\..\Modules\Audit\Pos.Audit\Pos.Audit.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- Las pruebas migran con el orden y los privilegios reales -->

@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 2026-12-07.
+Última actualización: 2026-12-08.
 
 ## Hito actual
 
@@ -8,7 +8,7 @@ H1 Base: **en construcción** ([plan](H01.md)). H0 aceptado y etiquetado `h00` (
 
 ## Tarea en curso
 
-T3 Outbox: lista en la rama `h01/outbox`, por integrar. T0 a T2 integradas. Siguiente: T4 Auditoría.
+T4 Auditoría, entrega A (escritura): lista en la rama `h01/auditoria-escritura`, por integrar. Falta la entrega B: particiones mensuales y verificador (`verify-audit`, D173). T0 a T3 integradas.
 
 ## Acciones del usuario
 
@@ -26,8 +26,13 @@ En [H01.md](H01.md): dos antes de T7 y una antes de T9.
 - T5 y T9: llamar a `IOutbox.AddAsync` después de guardar el cambio, para que dos eventos del mismo agregado queden en orden.
 - H5: el envío va por `node_seq`, no por `local_id` (D170); la recuperación de un nodo (documento 05 §8) no podrá reinsertar `node_seq` con `pos_app` sin cambiar el disparador.
 - H5: la purga del outbox debe conservar la fila con el mayor `node_seq`, de ella sale el siguiente.
-- T4: los privilegios de `pos_app` se declaran hoy por esquema; `audit` necesita distinguir `entry` de `anchor` (D171).
-- T4: las funciones nacen con `EXECUTE` para `PUBLIC`; revocarlo y fijar `search_path = audit, pg_temp`.
+- T4 entrega B: las funciones nacen con `EXECUTE` para `PUBLIC`; revocarlo y fijar `search_path = audit, pg_temp`.
+- T4 entrega B: la función de particiones debe mover las filas que cayeron en `audit.entry_default`.
+- T5: implementar `INodeContext` (`Pos.Kernel`) en Org; hasta entonces `IAuditWriter` no se puede resolver en el servidor.
+- T7: `IAuditWriter.WriteAsync` va al final de la operación; un texto con el carácter NUL hace fallar el registro, validar la entrada.
+- T7: `DbSession` revierte si el resultado es fallo; la auditoría y el contador de un ingreso rechazado deben confirmarse igual.
+- H5: `pos_app` puede actualizar todo `audit.anchor`; evaluar limitarlo a `last_hash` y `last_date`.
+- H9: si la purga vacía la cadena de un nodo, el escritor reiniciaría en `seq` 1; debe tomar el hash conservado.
 
 ## Pendientes abiertos
 
