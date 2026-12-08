@@ -1,3 +1,4 @@
+using Pos.Audit;
 using Pos.Persistence.Migrations;
 using Pos.Sync;
 
@@ -11,6 +12,10 @@ internal static class ModuleOrder
 {
     public static IReadOnlyList<ModuleMigration> Modules { get; } =
     [
+        // The audit is append-only; only the anchor is rewritten (D165, D171).
+        ModuleMigration.For<AuditDbContext>(
+            TablePrivileges.AppendOnly,
+            new Dictionary<string, TablePrivileges> { ["anchor"] = TablePrivileges.AppendOnly | TablePrivileges.Update }),
         ModuleMigration.For<SyncDbContext>(TablePrivileges.Select | TablePrivileges.Insert | TablePrivileges.Update),
     ];
 }

@@ -82,9 +82,7 @@ public static class DatabaseMigrator
         var builder = new NpgsqlCommandBuilder();
         var schema = builder.QuoteIdentifier(module.Schema);
         var history = $"{schema}.{builder.QuoteIdentifier(ModuleDbContextOptions.MigrationsHistoryTable)}";
-        var privileges = string.Join(", ", Enum.GetValues<TablePrivileges>()
-            .Where(p => int.IsPow2((int)p) && module.Privileges.HasFlag(p))
-            .Select(p => p.ToString().ToUpperInvariant()));
+        var privileges = ToSql(module.Privileges);
 
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         await ExecuteAsync(
@@ -100,8 +98,22 @@ public static class DatabaseMigrator
             REVOKE ALL ON TABLE {history} FROM {AppRole};
             """,
             cancellationToken);
+
+        foreach (var (name, own) in module.TablePrivileges)
+        {
+            var table = $"{schema}.{builder.QuoteIdentifier(name)}";
+            await ExecuteAsync(
+                connection,
+                $"REVOKE ALL ON TABLE {table} FROM {AppRole}; GRANT {ToSql(own)} ON TABLE {table} TO {AppRole}",
+                cancellationToken);
+        }
+
         await transaction.CommitAsync(cancellationToken);
     }
+
+    private static string ToSql(TablePrivileges privileges) => string.Join(", ", Enum.GetValues<TablePrivileges>()
+        .Where(p => int.IsPow2((int)p) && privileges.HasFlag(p))
+        .Select(p => p.ToString().ToUpperInvariant()));
 
     private static async Task ExecuteAsync(NpgsqlConnection connection, string sql, CancellationToken cancellationToken)
     {

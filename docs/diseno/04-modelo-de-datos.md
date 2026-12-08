@@ -248,7 +248,7 @@ Detalle en el documento 10.
 | pharmacy.prescription | sale_line_id, business_date, number, doctor_name, doctor_license, patient_name, issued_on, retained |
 | rules.profile / setting_definition / profile_setting | key, type, default, editable_by (VENDOR, CLIENT) |
 | rules.setting_value | key, scope (COMPANY, LOCATION, CATEGORY), scope_id, value jsonb |
-| audit.entry | business_date, occurred_at, node_id, user_id, authorized_by, action, entity_type, entity_id, before jsonb, after jsonb, reason, device, prev_hash, hash |
+| audit.entry | business_date, occurred_at, node_id, seq, user_id, authorized_by, action, entity_type, entity_id, before jsonb, after jsonb, reason, device, prev_hash, hash |
 | audit.anchor | node_id, last_hash, last_date |
 | sync.outbox | local_id identity, event_id, node_seq, target_node_id (null = todos), aggregate_type, aggregate_id, event_type, schema_version, occurred_at, payload jsonb, sent_at, xact_id |
 | sync.inbox | event_id PK, origin_node_id, origin_seq, applied_at, error |

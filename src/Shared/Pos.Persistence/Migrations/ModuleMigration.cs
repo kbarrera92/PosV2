@@ -10,10 +10,15 @@ public sealed class ModuleMigration
 {
     private readonly Func<DbConnection, ModuleDbContext> _createContext;
 
-    private ModuleMigration(string schema, TablePrivileges privileges, Func<DbConnection, ModuleDbContext> createContext)
+    private ModuleMigration(
+        string schema,
+        TablePrivileges privileges,
+        IReadOnlyDictionary<string, TablePrivileges> tablePrivileges,
+        Func<DbConnection, ModuleDbContext> createContext)
     {
         Schema = schema;
         Privileges = privileges;
+        TablePrivileges = tablePrivileges;
         _createContext = createContext;
     }
 
@@ -21,11 +26,17 @@ public sealed class ModuleMigration
 
     public TablePrivileges Privileges { get; }
 
-    public static ModuleMigration For<TContext>(TablePrivileges privileges = TablePrivileges.All)
+    /// <summary>The tables whose privileges differ from those of the rest of the schema.</summary>
+    public IReadOnlyDictionary<string, TablePrivileges> TablePrivileges { get; }
+
+    public static ModuleMigration For<TContext>(
+        TablePrivileges privileges = Migrations.TablePrivileges.All,
+        IReadOnlyDictionary<string, TablePrivileges>? tablePrivileges = null)
         where TContext : ModuleDbContext, IModuleSchema =>
         new(
             TContext.Schema,
             privileges,
+            tablePrivileges ?? new Dictionary<string, TablePrivileges>(),
             connection => (ModuleDbContext)Activator.CreateInstance(
                 typeof(TContext), ModuleDbContextOptions.Create<TContext>(connection).Options)!);
 
