@@ -8,7 +8,7 @@ H1 Base: **en construcción** ([plan](H01.md)). H0 aceptado y etiquetado `h00` (
 
 ## Tarea en curso
 
-T2 Persistencia base: lista en la rama `h01/persistencia`, por integrar. T0 y T1 integradas. Siguiente: T3 Outbox.
+T3 Outbox: lista en la rama `h01/outbox`, por integrar. T0 a T2 integradas. Siguiente: T4 Auditoría.
 
 ## Acciones del usuario
 
@@ -18,13 +18,15 @@ T2 Persistencia base: lista en la rama `h01/persistencia`, por integrar. T0 y T1
 
 En [H01.md](H01.md): dos antes de T7 y una antes de T9.
 
-Antes de T4: los privilegios de `pos_app` se declaran por esquema. Con `audit` de solo inserción, `audit.anchor` no se podría actualizar al anclar en H5. ¿`anchor` es de solo inserción o admite `UPDATE`?
-
 ## A vigilar en H1
 
 - Al crear el primer módulo, comprobar que queda en `src/Modules/<Modulo>/`: la prueba de arquitectura solo revisa esa carpeta.
 - T3 y T4: `IOutbox` e `IAuditWriter` deben fallar si no hay transacción abierta.
-- T3: agregar `Microsoft.EntityFrameworkCore.Design` y `dotnet-ef` con la primera migración; el constructor de cada contexto recibe solo las opciones.
+- Migraciones: `dotnet tool restore` y `dotnet ef migrations add <Nombre> --project src/Modules/<Modulo>/Pos.<Modulo>`; cada módulo lleva su fábrica de diseño.
+- T5 y T9: llamar a `IOutbox.AddAsync` después de guardar el cambio, para que dos eventos del mismo agregado queden en orden.
+- H5: el envío va por `node_seq`, no por `local_id` (D170); la recuperación de un nodo (documento 05 §8) no podrá reinsertar `node_seq` con `pos_app` sin cambiar el disparador.
+- H5: la purga del outbox debe conservar la fila con el mayor `node_seq`, de ella sale el siguiente.
+- T4: los privilegios de `pos_app` se declaran hoy por esquema; `audit` necesita distinguir `entry` de `anchor` (D171).
 - T4: las funciones nacen con `EXECUTE` para `PUBLIC`; revocarlo y fijar `search_path = audit, pg_temp`.
 
 ## Pendientes abiertos

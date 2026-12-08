@@ -250,12 +250,12 @@ Detalle en el documento 10.
 | rules.setting_value | key, scope (COMPANY, LOCATION, CATEGORY), scope_id, value jsonb |
 | audit.entry | business_date, occurred_at, node_id, user_id, authorized_by, action, entity_type, entity_id, before jsonb, after jsonb, reason, device, prev_hash, hash |
 | audit.anchor | node_id, last_hash, last_date |
-| sync.outbox | local_id identity, event_id, node_seq, target_node_id (null = todos), aggregate_type, aggregate_id, event_type, schema_version, occurred_at, payload jsonb, sent_at |
+| sync.outbox | local_id identity, event_id, node_seq, target_node_id (null = todos), aggregate_type, aggregate_id, event_type, schema_version, occurred_at, payload jsonb, sent_at, xact_id |
 | sync.inbox | event_id PK, origin_node_id, origin_seq, applied_at, error |
 | sync.peer_cursor | peer_node_id, last_seq |
 
 - Auditoría solo inserción (sin UPDATE/DELETE para el rol de la aplicación), con hash encadenado por nodo. La central ancla el último hash de cada sucursal.
-- `node_seq` lo asigna un único despachador sobre filas ya confirmadas, para que no se salten eventos.
+- `node_seq` lo asigna un único despachador sobre filas ya confirmadas, para que no se salten eventos (D170).
 
 ## 13. Rendimiento
 

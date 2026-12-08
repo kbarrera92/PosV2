@@ -1,5 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <ItemGroup>
+    <ProjectReference Include="..\..\Modules\Sync\Pos.Sync\Pos.Sync.csproj" />
     <ProjectReference Include="..\..\Shared\Pos.Persistence\Pos.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Las pruebas migran con el orden y los privilegios reales -->
+    <InternalsVisibleTo Include="Pos.Integration.Tests" />
   </ItemGroup>
 </Project>
