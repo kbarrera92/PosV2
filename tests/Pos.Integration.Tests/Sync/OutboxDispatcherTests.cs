@@ -120,11 +120,34 @@ public class OutboxDispatcherTests(PostgresFixture postgres) : IClassFixture<Pos
         }
 
         var dispatching = harness.DispatchAsync();
-        await Task.Delay(TimeSpan.FromMilliseconds(500), Token);
+        await EventuallyAsync(async () => await harness.Database.ScalarAsync<long>(
+            "SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND NOT granted " +
+            "AND database = (SELECT oid FROM pg_database WHERE datname = current_database())") == 1);
         Assert.False(dispatching.IsCompleted);
         await transaction.CommitAsync(Token);
 
         Assert.Equal(1, await dispatching);
+    }
+
+    [Fact]
+    public async Task Service_Running_NumbersEventsRecoversFromAFailureAndStops()
+    {
+        await using var harness = await OutboxHarness.CreateAsync(postgres);
+        var service = Assert.Single(harness.HostedServices);
+        await harness.Database.AsOwnerAsync("REVOKE UPDATE ON sync.outbox FROM pos_app");
+        await harness.AddAsync("first");
+
+        await service.StartAsync(Token);
+        await Task.Delay(TimeSpan.FromSeconds(1), Token);
+        Assert.Equal("", await harness.NumberedAsync());
+        await harness.Database.AsOwnerAsync("GRANT UPDATE ON sync.outbox TO pos_app");
+
+        await EventuallyAsync(async () =>
+        {
+            harness.Clock.Advance(TimeSpan.FromSeconds(30));
+            return await harness.NumberedAsync() == "1:first";
+        });
+        await service.StopAsync(Token);
     }
 
     // A dump restored into a new cluster keeps transaction ids that the cluster has not reached.
@@ -140,5 +163,15 @@ public class OutboxDispatcherTests(PostgresFixture postgres) : IClassFixture<Pos
             """);
 
         Assert.Equal(1, await harness.DispatchAsync());
+    }
+
+    private static async Task EventuallyAsync(Func<Task<bool>> condition)
+    {
+        var started = System.Diagnostics.Stopwatch.StartNew();
+        while (!await condition())
+        {
+            Assert.True(started.Elapsed < TimeSpan.FromSeconds(20), "The expected state never came.");
+            await Task.Delay(TimeSpan.FromMilliseconds(50), Token);
+        }
     }
 }

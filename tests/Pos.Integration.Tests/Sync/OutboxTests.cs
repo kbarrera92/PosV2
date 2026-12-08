@@ -112,6 +112,22 @@ public class OutboxTests(PostgresFixture postgres) : IClassFixture<PostgresFixtu
         await Assert.ThrowsAsync<PostgresException>(() => harness.Database.AsAppAsync(sql));
     }
 
+    [Theory]
+    [InlineData("node_seq", "1000000")]
+    [InlineData("sent_at", "now()")]
+    [InlineData("xact_id", "'1'")]
+    public async Task Outbox_AppRoleInsertingDispatchColumns_IsRejected(string column, string value)
+    {
+        await using var harness = await OutboxHarness.CreateAsync(postgres);
+
+        await Assert.ThrowsAsync<PostgresException>(() => harness.Database.AsAppAsync(
+            $$"""
+            INSERT INTO sync.outbox
+                (event_id, aggregate_type, aggregate_id, event_type, schema_version, occurred_at, payload, {{column}})
+            VALUES (uuidv7(), 'sample_aggregate', uuidv7(), 'sample', 1, now(), '{}', {{value}})
+            """));
+    }
+
     [Fact]
     public async Task Outbox_AppRoleMarkingAsSent_IsAllowed()
     {

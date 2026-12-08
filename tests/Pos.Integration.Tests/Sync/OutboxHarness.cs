@@ -1,10 +1,12 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Time.Testing;
 using Pos.Integration.Tests.Persistence;
 using Pos.Kernel.Ids;
 using Pos.Kernel.Results;
 using Pos.Persistence;
 using Pos.Persistence.Migrations;
+using Pos.Server.Persistence;
 using Pos.Sync;
 using Pos.Sync.Contracts;
 
@@ -24,6 +26,8 @@ internal sealed class OutboxHarness(TestDatabase database, ServiceProvider provi
 {
     public static readonly DateTimeOffset Now = new(2026, 3, 4, 5, 6, 7, TimeSpan.Zero);
 
+    private readonly List<Func<Task>> _held = [];
+
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
     public TestDatabase Database => database;
@@ -31,13 +35,12 @@ internal sealed class OutboxHarness(TestDatabase database, ServiceProvider provi
     public static async Task<OutboxHarness> CreateAsync(PostgresFixture postgres)
     {
         var database = await TestDatabase.CreateAsync(postgres);
-        await database.MigrateAsync(
-            ModuleMigration.For<ModuleADbContext>(),
-            ModuleMigration.For<SyncDbContext>(TablePrivileges.Select | TablePrivileges.Insert | TablePrivileges.Update));
+        await database.MigrateAsync([ModuleMigration.For<ModuleADbContext>(), .. ModuleOrder.Modules]);
 
         var clock = new FakeTimeProvider(Now);
         var provider = new ServiceCollection()
             .AddSingleton<TimeProvider>(clock)
+            .AddLogging()
             .AddSingleton<IIdGenerator, UuidV7Generator>()
             .AddPosPersistence(database.AppConnectionString)
             .AddModuleDbContext<ModuleADbContext>()
@@ -46,6 +49,10 @@ internal sealed class OutboxHarness(TestDatabase database, ServiceProvider provi
 
         return new OutboxHarness(database, provider);
     }
+
+    public FakeTimeProvider Clock => (FakeTimeProvider)provider.GetRequiredService<TimeProvider>();
+
+    public IEnumerable<IHostedService> HostedServices => provider.GetServices<IHostedService>();
 
     public AsyncServiceScope CreateScope() => provider.CreateAsyncScope();
 
@@ -82,12 +89,17 @@ internal sealed class OutboxHarness(TestDatabase database, ServiceProvider provi
 
         await await Task.WhenAny(written.Task, running);
 
-        return async () =>
+        async Task ReleaseAsync()
         {
-            release.SetResult();
-            await running;
-            await scope.DisposeAsync();
-        };
+            if (release.TrySetResult())
+            {
+                await running;
+                await scope.DisposeAsync();
+            }
+        }
+
+        _held.Add(ReleaseAsync);
+        return ReleaseAsync;
     }
 
     public async Task<int> DispatchAsync(int batchSize = 100)
@@ -101,7 +113,16 @@ internal sealed class OutboxHarness(TestDatabase database, ServiceProvider provi
         "SELECT coalesce(string_agg(node_seq || ':' || (payload ->> 'name'), ',' ORDER BY node_seq), '') " +
         "FROM sync.outbox WHERE node_seq IS NOT NULL");
 
-    public ValueTask DisposeAsync() => provider.DisposeAsync();
+    // A test that fails must not leave a transaction open: it would stall the other tests.
+    public async ValueTask DisposeAsync()
+    {
+        foreach (var release in _held)
+        {
+            await release();
+        }
+
+        await provider.DisposeAsync();
+    }
 
     public static Task AddAsync(IServiceProvider services, string name, CancellationToken cancellationToken) =>
         services.GetRequiredService<IOutbox>()

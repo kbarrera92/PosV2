@@ -26,6 +26,7 @@ Antes de T4: los privilegios de `pos_app` se declaran por esquema. Con `audit` d
 - T3 y T4: `IOutbox` e `IAuditWriter` deben fallar si no hay transacción abierta.
 - Migraciones: `dotnet tool restore` y `dotnet ef migrations add <Nombre> --project src/Modules/<Modulo>/Pos.<Modulo>`; cada módulo lleva su fábrica de diseño.
 - T5 y T9: llamar a `IOutbox.AddAsync` después de guardar el cambio, para que dos eventos del mismo agregado queden en orden.
+- H5: el envío va por `node_seq`, no por `local_id` (D170); la recuperación de un nodo (documento 05 §8) no podrá reinsertar `node_seq` con `pos_app` sin cambiar el disparador.
 - H5: la purga del outbox debe conservar la fila con el mayor `node_seq`, de ella sale el siguiente.
 - T4: las funciones nacen con `EXECUTE` para `PUBLIC`; revocarlo y fijar `search_path = audit, pg_temp`.
 

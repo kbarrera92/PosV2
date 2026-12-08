@@ -5,8 +5,9 @@ using Pos.Persistence;
 namespace Pos.Sync;
 
 /// <summary>
-/// Gives committed events their <c>node_seq</c>, consecutive and in the order they were written
-/// (design doc 04, section 12; decision D170).
+/// Gives committed events their consecutive <c>node_seq</c> (design doc 04, section 12; decision
+/// D170). Events of one aggregate keep the order in which they were written; unrelated ones may
+/// not follow <c>local_id</c>, so whoever sends them must go by <c>node_seq</c>.
 /// </summary>
 public sealed class OutboxDispatcher(DbSession session, SyncDbContext context)
 {

@@ -74,7 +74,12 @@ namespace Pos.Sync.Migrations
                 CREATE FUNCTION sync.outbox_guard() RETURNS trigger
                 LANGUAGE plpgsql SET search_path = sync, pg_temp AS $$
                 BEGIN
-                    IF to_jsonb(NEW) - 'node_seq' - 'sent_at' IS DISTINCT FROM to_jsonb(OLD) - 'node_seq' - 'sent_at'
+                    IF TG_OP = 'INSERT' THEN
+                        IF current_user = 'pos_app' AND (NEW.node_seq IS NOT NULL OR NEW.sent_at IS NOT NULL
+                            OR NEW.xact_id <> pg_current_xact_id()) THEN
+                            RAISE EXCEPTION 'sync.outbox: node_seq, sent_at and xact_id are not set on insert';
+                        END IF;
+                    ELSIF to_jsonb(NEW) - 'node_seq' - 'sent_at' IS DISTINCT FROM to_jsonb(OLD) - 'node_seq' - 'sent_at'
                         OR (OLD.node_seq IS NOT NULL AND NEW.node_seq IS DISTINCT FROM OLD.node_seq) THEN
                         RAISE EXCEPTION 'sync.outbox: only an unset node_seq and sent_at can change';
                     END IF;
@@ -84,7 +89,7 @@ namespace Pos.Sync.Migrations
 
                 REVOKE ALL ON FUNCTION sync.outbox_guard() FROM PUBLIC;
 
-                CREATE TRIGGER outbox_guard BEFORE UPDATE ON sync.outbox
+                CREATE TRIGGER outbox_guard BEFORE INSERT OR UPDATE ON sync.outbox
                 FOR EACH ROW EXECUTE FUNCTION sync.outbox_guard();
                 """);
         }
