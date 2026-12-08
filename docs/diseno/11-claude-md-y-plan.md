@@ -96,6 +96,7 @@ Estimación inicial, con mucha incertidumbre. Se recalibra al cerrar H2 con las 
 │   ├── Host/Pos.Server          ASP.NET Core, API, workers, servicio de Windows
 │   ├── Client/Pos.Web           Blazor WebAssembly, carpetas por módulo
 │   ├── Shared/Pos.Kernel        ids, dinero, redondeo, resultado
+│   ├── Shared/Pos.Persistence   DbContext base, transacción compartida y migraciones
 │   ├── Shared/Pos.Calculations  precio e IVA (servidor y cliente)
 │   ├── Modules/<Modulo>/        Pos.<Modulo> y Pos.<Modulo>.Contracts
 │   └── Ops/Pos.Updater

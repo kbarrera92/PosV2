@@ -5,6 +5,7 @@
   </Folder>
   <Folder Name="/src/Shared/">
     <Project Path="src/Shared/Pos.Kernel/Pos.Kernel.csproj" />
+    <Project Path="src/Shared/Pos.Persistence/Pos.Persistence.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Pos.Architecture.Tests/Pos.Architecture.Tests.csproj" />

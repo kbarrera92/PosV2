@@ -1,2 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\Pos.Persistence\Pos.Persistence.csproj" />
+  </ItemGroup>
 </Project>
