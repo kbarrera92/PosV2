@@ -173,6 +173,8 @@
 | D165 | Migraciones y roles de base de datos | El comando `Pos.Server migrate` aplica las migraciones con el rol propietario y crea el rol `pos_app`, sin UPDATE ni DELETE en auditoría. El servidor usa `pos_app` y no migra |
 | D166 | Ubicación de la sesión | En un equipo registrado, la del equipo. Sin registrar, la única del nodo; si hay varias, el usuario elige al ingresar entre las que sus roles permiten |
 | D167 | Fecha de negocio | `business_date` es la fecha en la zona horaria de la empresa (`org.company.time_zone`, identificador IANA, p. ej. `America/Guatemala`); el mismo criterio en todos los nodos |
+| D168 | Persistencia compartida | El DbContext base, la conexión y transacción compartidas y el migrador viven en `src/Shared/Pos.Persistence`; `Pos.Kernel` queda sin dependencias de base de datos |
+| D169 | Secretos de desarrollo | `Pos.Server` toma la conexión de las variables `POS_PG_*` y `POS_APP_PASSWORD`; en Development carga además el `.env` de la raíz, sin pisar las ya definidas. La instalación la define el documento 13 |
 
 ## Pendientes
 
