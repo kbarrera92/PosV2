@@ -15,7 +15,8 @@ internal static class ModuleOrder
         // The audit is append-only; only the anchor is rewritten (D165, D171).
         ModuleMigration.For<AuditDbContext>(
             TablePrivileges.AppendOnly,
-            new Dictionary<string, TablePrivileges> { ["anchor"] = TablePrivileges.AppendOnly | TablePrivileges.Update }),
+            new Dictionary<string, TablePrivileges> { ["anchor"] = TablePrivileges.AppendOnly | TablePrivileges.Update },
+            AuditDbContext.EnsurePartitionsSql),
         ModuleMigration.For<SyncDbContext>(TablePrivileges.Select | TablePrivileges.Insert | TablePrivileges.Update),
     ];
 }

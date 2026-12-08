@@ -36,6 +36,11 @@ public static class DatabaseMigrator
             }
 
             await GrantAsync(connection, module, cancellationToken);
+
+            if (module.AfterGrantSql is { } sql)
+            {
+                await ExecuteAsync(connection, sql, cancellationToken);
+            }
         }
     }
 

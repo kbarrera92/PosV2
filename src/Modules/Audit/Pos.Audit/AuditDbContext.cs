@@ -6,6 +6,9 @@ namespace Pos.Audit;
 public sealed class AuditDbContext(DbContextOptions<AuditDbContext> options)
     : ModuleDbContext(options, Schema), IModuleSchema
 {
+    /// <summary>Creates the monthly partitions that are missing; safe to run at any time.</summary>
+    public const string EnsurePartitionsSql = "SELECT audit.ensure_partitions()";
+
     public static string Schema => "audit";
 
     public DbSet<AuditEntry> Entries => Set<AuditEntry>();

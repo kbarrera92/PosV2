@@ -179,6 +179,7 @@
 | D171 | Privilegios del ancla de auditoría | `audit.anchor` admite `UPDATE` para `pos_app`, sin DELETE; `audit.entry` sigue siendo de solo inserción (precisa D165) |
 | D172 | Columnas de la auditoría | `audit.entry` lleva `seq`, posición del registro en la cadena de su nodo; `device` es el id de `identity.device`; `user_id` y `device` admiten nulo (un ingreso fallido puede no tener usuario) |
 | D173 | Verificación de la cadena | El comando `Pos.Server verify-audit` la verifica a pedido y una corrida diaria deja el error en el registro del servidor |
+| D174 | Guarda de la cadena en la base | Un disparador rechaza todo registro de `audit.entry` que no continúe la cadena de su nodo (`seq` siguiente y `prev_hash` igual al último hash), y toda inserción con aislamiento más estricto que `read committed`. El contenido lo comprueba el verificador |
 
 ## Pendientes
 
