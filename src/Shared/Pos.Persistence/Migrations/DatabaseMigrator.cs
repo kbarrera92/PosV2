@@ -24,6 +24,10 @@ public static class DatabaseMigrator
 
         await EnsureAppRoleAsync(connection, appPassword, cancellationToken);
 
+        // Every role may create temporary tables by default, which is also DDL.
+        var database = new NpgsqlCommandBuilder().QuoteIdentifier(connection.Database);
+        await ExecuteAsync(connection, $"REVOKE TEMPORARY ON DATABASE {database} FROM PUBLIC", cancellationToken);
+
         foreach (var module in modules)
         {
             await using (var context = module.CreateContext(connection))
@@ -58,12 +62,13 @@ public static class DatabaseMigrator
         var isPrivileged = await ScalarAsync<bool>(
             connection,
             "SELECT rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls " +
+            "OR EXISTS (SELECT FROM pg_auth_members WHERE member = pg_roles.oid) " +
             $"FROM pg_roles WHERE rolname = '{AppRole}'",
             cancellationToken);
 
         if (isPrivileged)
         {
-            throw new InvalidOperationException($"The role {AppRole} has administrative rights; remove them first.");
+            throw new InvalidOperationException($"The role {AppRole} has administrative rights or belongs to another role; remove them first.");
         }
     }
 

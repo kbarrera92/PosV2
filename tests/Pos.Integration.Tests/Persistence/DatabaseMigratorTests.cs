@@ -50,6 +50,23 @@ public class DatabaseMigratorTests(PostgresFixture postgres) : IClassFixture<Pos
     }
 
     [Fact]
+    public async Task Migrate_AppRoleMemberOfAnotherRole_Throws()
+    {
+        var database = await MigratedAsync(A);
+        // Roles belong to the whole server, so the membership is removed afterwards.
+        await database.AsOwnerAsync("GRANT pg_read_all_data TO pos_app");
+
+        try
+        {
+            await Assert.ThrowsAsync<InvalidOperationException>(() => database.MigrateAsync(A));
+        }
+        finally
+        {
+            await database.AsOwnerAsync("REVOKE pg_read_all_data FROM pos_app");
+        }
+    }
+
+    [Fact]
     public async Task PosApp_ModuleTable_AllowsDml()
     {
         var database = await MigratedAsync(A);
@@ -67,6 +84,7 @@ public class DatabaseMigratorTests(PostgresFixture postgres) : IClassFixture<Pos
     [InlineData("ALTER TABLE test_a.item ADD COLUMN intruder int")]
     [InlineData("DROP TABLE test_a.item")]
     [InlineData("TRUNCATE test_a.item")]
+    [InlineData("CREATE TEMPORARY TABLE intruder (id int)")]
     public async Task PosApp_Ddl_IsDenied(string sql)
     {
         var database = await MigratedAsync(A);

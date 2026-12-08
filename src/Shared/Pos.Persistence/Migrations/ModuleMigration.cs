@@ -2,7 +2,10 @@ using System.Data.Common;
 
 namespace Pos.Persistence.Migrations;
 
-/// <summary>One module in the fixed migration order.</summary>
+/// <summary>
+/// One module in the fixed migration order. Its context's constructor takes only the options:
+/// <c>migrate</c> has no service provider to supply anything else.
+/// </summary>
 public sealed class ModuleMigration
 {
     private readonly Func<DbConnection, ModuleDbContext> _createContext;

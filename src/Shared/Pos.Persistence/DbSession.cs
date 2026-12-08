@@ -20,7 +20,8 @@ public sealed class DbSession(NpgsqlDataSource dataSource) : IAsyncDisposable, I
 
     /// <summary>
     /// Runs <paramref name="operation"/> in one transaction: committed if it succeeds, rolled
-    /// back if it returns a failure or throws. The operation saves its own changes. Module
+    /// back if it returns a failure or throws. The operation saves its own changes: succeeding
+    /// with unsaved ones, or after a failed statement, throws. Module
     /// contracts called from inside join this transaction and must not call this method again.
     /// </summary>
     public async Task<TResult> ExecuteAsync<TResult>(
@@ -42,7 +43,7 @@ public sealed class DbSession(NpgsqlDataSource dataSource) : IAsyncDisposable, I
 
             if (result.IsSuccess)
             {
-                await _transaction!.CommitAsync(cancellationToken);
+                await CommitAsync(cancellationToken);
                 committed = true;
             }
 
@@ -95,6 +96,25 @@ public sealed class DbSession(NpgsqlDataSource dataSource) : IAsyncDisposable, I
         {
             await context.Database.UseTransactionAsync(_transaction, cancellationToken);
         }
+    }
+
+    private async Task CommitAsync(CancellationToken cancellationToken)
+    {
+        if (_contexts.Any(context => context.ChangeTracker.HasChanges()))
+        {
+            throw new InvalidOperationException("The operation succeeded with unsaved changes.");
+        }
+
+        // PostgreSQL answers the COMMIT of an aborted transaction with a silent rollback,
+        // but any other statement fails.
+        await using (var probe = new NpgsqlCommand("SELECT 1", Connection, _transaction))
+        {
+            await probe.ExecuteNonQueryAsync(cancellationToken);
+        }
+
+        // A COMMIT cancelled half way would leave the caller not knowing whether it happened.
+        cancellationToken.ThrowIfCancellationRequested();
+        await _transaction!.CommitAsync(CancellationToken.None);
     }
 
     // Disposing an uncommitted transaction rolls it back.

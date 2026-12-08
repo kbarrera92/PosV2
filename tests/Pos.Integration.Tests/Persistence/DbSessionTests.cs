@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
 using Pos.Kernel.Results;
 using Pos.Persistence;
 using Pos.Persistence.Migrations;
@@ -99,6 +100,49 @@ public class DbSessionTests(PostgresFixture postgres) : IClassFixture<PostgresFi
         var session = scope.ServiceProvider.GetRequiredService<DbSession>();
 
         await session.ExecuteAsync(ct => InsertBothAsync(scope.ServiceProvider, Result.Failure(new Error("test.rejected")), ct), Token);
+        await session.ExecuteAsync(ct => InsertBothAsync(scope.ServiceProvider, Result.Success(), ct), Token);
+
+        Assert.Equal((1L, 1L), await CountAsync(database));
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_SwallowedSqlError_ThrowsInsteadOfReportingSuccess()
+    {
+        var (database, provider) = await ArrangeAsync();
+        await using var _ = provider;
+        await using var scope = provider.CreateAsyncScope();
+        var session = scope.ServiceProvider.GetRequiredService<DbSession>();
+
+        // PostgreSQL turns the COMMIT of an aborted transaction into a silent rollback.
+        var exception = await Assert.ThrowsAsync<PostgresException>(() => session.ExecuteAsync<Result>(
+            async ct =>
+            {
+                await InsertBothAsync(scope.ServiceProvider, Result.Success(), ct);
+                var context = scope.ServiceProvider.GetRequiredService<ModuleADbContext>();
+                await Assert.ThrowsAsync<PostgresException>(() => context.Database.ExecuteSqlRawAsync("SELECT 1 / 0", ct));
+                return Result.Success();
+            },
+            Token));
+
+        Assert.Equal(PostgresErrorCodes.InFailedSqlTransaction, exception.SqlState);
+        Assert.Equal((0L, 0L), await CountAsync(database));
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_UnsavedChanges_ThrowsAndDiscardsThem()
+    {
+        var (database, provider) = await ArrangeAsync();
+        await using var _ = provider;
+        await using var scope = provider.CreateAsyncScope();
+        var session = scope.ServiceProvider.GetRequiredService<DbSession>();
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => session.ExecuteAsync<Result>(
+            ct =>
+            {
+                scope.ServiceProvider.GetRequiredService<ModuleADbContext>().Items.Add(new ItemA { Id = Guid.CreateVersion7() });
+                return Task.FromResult(Result.Success());
+            },
+            Token));
         await session.ExecuteAsync(ct => InsertBothAsync(scope.ServiceProvider, Result.Success(), ct), Token);
 
         Assert.Equal((1L, 1L), await CountAsync(database));
