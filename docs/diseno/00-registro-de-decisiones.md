@@ -176,6 +176,7 @@
 | D168 | Persistencia compartida | El DbContext base, la conexión y transacción compartidas y el migrador viven en `src/Shared/Pos.Persistence`; `Pos.Kernel` queda sin dependencias de base de datos |
 | D169 | Secretos de desarrollo | `Pos.Server` toma la conexión de las variables `POS_PG_*` y `POS_APP_PASSWORD`; en Development carga además el `.env` de la raíz, sin pisar las ya definidas. La instalación la define el documento 13 |
 | D170 | Numeración del outbox | `sync.outbox` guarda además `xact_id`, la transacción que escribió la fila. El despachador numera en orden de `local_id` solo filas cuyas transacciones anteriores ya terminaron, y se detiene en la primera que no lo cumple. Los eventos de un mismo agregado quedan en orden; una fila aún sin confirmar de una transacción más nueva no frena a las ajenas, así que el envío va por `node_seq`, no por `local_id`. Una transacción larga en el servidor de base de datos retrasa la numeración, no las ventas. `pos_app` no borra en `sync` y un disparador le impide fijar `node_seq`, `sent_at` o `xact_id` al insertar y solo deja poner `node_seq` una vez y marcar `sent_at` |
+| D171 | Privilegios del ancla de auditoría | `audit.anchor` admite `UPDATE` para `pos_app`, sin DELETE; `audit.entry` sigue siendo de solo inserción (precisa D165) |
 
 ## Pendientes
 
