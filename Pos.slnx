@@ -3,6 +3,11 @@
   <Folder Name="/src/Host/">
     <Project Path="src/Host/Pos.Server/Pos.Server.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Sync/">
+    <Project Path="src/Modules/Sync/Pos.Sync.Contracts/Pos.Sync.Contracts.csproj" />
+    <Project Path="src/Modules/Sync/Pos.Sync/Pos.Sync.csproj" />
+  </Folder>
   <Folder Name="/src/Shared/">
     <Project Path="src/Shared/Pos.Kernel/Pos.Kernel.csproj" />
     <Project Path="src/Shared/Pos.Persistence/Pos.Persistence.csproj" />

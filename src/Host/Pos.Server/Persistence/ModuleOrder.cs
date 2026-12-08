@@ -1,4 +1,5 @@
 using Pos.Persistence.Migrations;
+using Pos.Sync;
 
 namespace Pos.Server.Persistence;
 
@@ -8,5 +9,8 @@ namespace Pos.Server.Persistence;
 /// </summary>
 internal static class ModuleOrder
 {
-    public static IReadOnlyList<ModuleMigration> Modules { get; } = [];
+    public static IReadOnlyList<ModuleMigration> Modules { get; } =
+    [
+        ModuleMigration.For<SyncDbContext>(TablePrivileges.Select | TablePrivileges.Insert | TablePrivileges.Update),
+    ];
 }

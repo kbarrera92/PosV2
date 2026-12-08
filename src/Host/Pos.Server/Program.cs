@@ -1,7 +1,9 @@
+using Pos.Kernel.Ids;
 using Pos.Persistence;
 using Pos.Persistence.Migrations;
 using Pos.Server.Configuration;
 using Pos.Server.Persistence;
+using Pos.Sync;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -32,6 +34,9 @@ if (args is ["migrate", ..])
 }
 
 builder.Services.AddPosPersistence(DatabaseSettings.AppConnectionString(Environment.GetEnvironmentVariable));
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<IIdGenerator, UuidV7Generator>();
+builder.Services.AddSyncModule();
 builder.Services.AddHealthChecks();
 
 var app = builder.Build();

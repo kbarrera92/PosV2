@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- BackgroundService, registro y logging -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Pos.Sync.Contracts\Pos.Sync.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Pos.Kernel\Pos.Kernel.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Pos.Persistence\Pos.Persistence.csproj" />
+  </ItemGroup>
+</Project>

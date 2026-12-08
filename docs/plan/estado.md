@@ -8,7 +8,7 @@ H1 Base: **en construcción** ([plan](H01.md)). H0 aceptado y etiquetado `h00` (
 
 ## Tarea en curso
 
-T2 Persistencia base: lista en la rama `h01/persistencia`, por integrar. T0 y T1 integradas. Siguiente: T3 Outbox.
+T3 Outbox: lista en la rama `h01/outbox`, por integrar. T0 a T2 integradas. Siguiente: T4 Auditoría.
 
 ## Acciones del usuario
 
@@ -24,7 +24,9 @@ Antes de T4: los privilegios de `pos_app` se declaran por esquema. Con `audit` d
 
 - Al crear el primer módulo, comprobar que queda en `src/Modules/<Modulo>/`: la prueba de arquitectura solo revisa esa carpeta.
 - T3 y T4: `IOutbox` e `IAuditWriter` deben fallar si no hay transacción abierta.
-- T3: agregar `Microsoft.EntityFrameworkCore.Design` y `dotnet-ef` con la primera migración; el constructor de cada contexto recibe solo las opciones.
+- Migraciones: `dotnet tool restore` y `dotnet ef migrations add <Nombre> --project src/Modules/<Modulo>/Pos.<Modulo>`; cada módulo lleva su fábrica de diseño.
+- T5 y T9: llamar a `IOutbox.AddAsync` después de guardar el cambio, para que dos eventos del mismo agregado queden en orden.
+- H5: la purga del outbox debe conservar la fila con el mayor `node_seq`, de ella sale el siguiente.
 - T4: las funciones nacen con `EXECUTE` para `PUBLIC`; revocarlo y fijar `search_path = audit, pg_temp`.
 
 ## Pendientes abiertos
