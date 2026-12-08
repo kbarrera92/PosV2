@@ -6,7 +6,7 @@ Estado: **aprobado**; consolidado con los documentos 05 a 12 (2026-12-07). Model
 
 - `snake_case`; un esquema por módulo: org, identity, catalog, inventory, purchasing, sales, cash, receivables, accounting, fiscal, rules, audit, sync, pharmacy.
 - PK `id uuid` con `uuidv7()`. Excepción: `inventory.lot` (ver 5).
-- `timestamptz` para instantes; `business_date date` (fecha local del negocio) para reportes y particiones.
+- `timestamptz` para instantes; `business_date date` (fecha en la zona horaria de la empresa, D167) para reportes y particiones.
 - Importes `numeric(18,2)`; precios y costos unitarios `numeric(18,6)`; cantidades `numeric(18,4)`.
 - Estados como `text` con `CHECK`.
 - Maestros: `created_at/by`, `updated_at/by`, `is_active`; concurrencia optimista con `xmin`; no se borran.
@@ -20,7 +20,7 @@ Estado: **aprobado**; consolidado con los documentos 05 a 12 (2026-12-07). Model
 
 | Tabla | Columnas clave |
 |---|---|
-| org.company | nit, name, tax_regime (GENERAL, PEQUENO), currency_code, profile_id, fiscal_mode (NONE, FEL), accounting_enabled |
+| org.company | nit, name, time_zone (IANA), tax_regime (GENERAL, PEQUENO), currency_code, profile_id, fiscal_mode (NONE, FEL), accounting_enabled |
 | org.node | code, role (CENTRAL, BRANCH, SINGLE) |
 | org.location | node_id, code, name, type (WAREHOUSE, STORE), fiscal_establishment_code |
 | org.register | location_id, code, printer_id |

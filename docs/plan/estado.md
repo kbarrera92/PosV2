@@ -8,11 +8,10 @@ H1 Base: **en construcción** ([plan](H01.md)). H0 aceptado y etiquetado `h00` (
 
 ## Tarea en curso
 
-T0 Documentos: lista en la rama `h01/plan`, por integrar. Siguiente: T1 Kernel (rama `h01/kernel`).
+T1 Kernel: lista en la rama `h01/kernel`, por integrar. T0 integrada. Siguiente: T2 Persistencia base.
 
 ## Acciones del usuario
 
-- Revisar e integrar la rama `h01/plan`.
 - En paralelo (documento 11 §12): agendar al contador, pedir régimen y copia de la base, listar equipos e impresoras.
 
 ## Preguntas abiertas de H1

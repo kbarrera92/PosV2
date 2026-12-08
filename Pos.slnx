@@ -3,8 +3,12 @@
   <Folder Name="/src/Host/">
     <Project Path="src/Host/Pos.Server/Pos.Server.csproj" />
   </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/Pos.Kernel/Pos.Kernel.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Pos.Architecture.Tests/Pos.Architecture.Tests.csproj" />
     <Project Path="tests/Pos.Integration.Tests/Pos.Integration.Tests.csproj" />
+    <Project Path="tests/Pos.Kernel.Tests/Pos.Kernel.Tests.csproj" />
   </Folder>
 </Solution>

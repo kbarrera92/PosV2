@@ -172,6 +172,7 @@
 | D164 | Parámetros de seguridad en H1 | `security.lockout` y `security.idle_lock` usan valores fijos del sistema hasta construir el módulo rules: bloqueo de 15 minutos tras 5 intentos fallidos y expiración tras 10 minutos de inactividad |
 | D165 | Migraciones y roles de base de datos | El comando `Pos.Server migrate` aplica las migraciones con el rol propietario y crea el rol `pos_app`, sin UPDATE ni DELETE en auditoría. El servidor usa `pos_app` y no migra |
 | D166 | Ubicación de la sesión | En un equipo registrado, la del equipo. Sin registrar, la única del nodo; si hay varias, el usuario elige al ingresar entre las que sus roles permiten |
+| D167 | Fecha de negocio | `business_date` es la fecha en la zona horaria de la empresa (`org.company.time_zone`, identificador IANA, p. ej. `America/Guatemala`); el mismo criterio en todos los nodos |
 
 ## Pendientes
 
