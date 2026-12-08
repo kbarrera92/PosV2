@@ -1,4 +1,5 @@
 using Pos.Audit;
+using Pos.Audit.Contracts;
 using Pos.Kernel.Ids;
 using Pos.Persistence;
 using Pos.Persistence.Migrations;
@@ -42,6 +43,32 @@ builder.Services.AddSyncModule();
 builder.Services.AddHealthChecks();
 
 var app = builder.Build();
+
+// `verify-audit` checks the audit chains with the application role and exits (D173).
+if (args is ["verify-audit", ..])
+{
+    try
+    {
+        await using var scope = app.Services.CreateAsyncScope();
+        var verification = await scope.ServiceProvider.GetRequiredService<IAuditVerifier>()
+            .VerifyAsync(CancellationToken.None);
+
+        foreach (var broken in verification.Breaks)
+        {
+            Console.Error.WriteLine(
+                $"Cadena rota en el nodo {broken.NodeId}, registro {broken.Seq} ({broken.EntryId}): {broken.Fault}.");
+        }
+
+        Console.WriteLine(
+            $"Registros revisados: {verification.Entries}. Cadenas rotas: {verification.Breaks.Count}.");
+        return verification.Breaks.Count == 0 ? 0 : 1;
+    }
+    catch (Exception exception)
+    {
+        Console.Error.WriteLine($"No se pudo verificar la auditoría: {exception.Message}");
+        return 2;
+    }
+}
 
 app.MapHealthChecks("/health");
 
