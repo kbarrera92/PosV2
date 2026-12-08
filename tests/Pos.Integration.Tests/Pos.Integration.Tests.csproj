@@ -11,6 +11,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Shared\Pos.Persistence\Pos.Persistence.csproj" />
+    <ProjectReference Include="..\..\src\Host\Pos.Server\Pos.Server.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

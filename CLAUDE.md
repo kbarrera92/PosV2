@@ -43,8 +43,9 @@ Blazor WebAssembly + MudBlazor. Monolito modular; mismo despliegue en central y 
 - Compilar: `dotnet build`
 - Probar: `dotnet test`
 - Formato: `dotnet format --verify-no-changes`
-- Base local (primera vez): copiar `.env.example` a `.env` y definir `POS_PG_PASSWORD`
+- Base local (primera vez): copiar `.env.example` a `.env` y definir `POS_PG_PASSWORD` y `POS_APP_PASSWORD`
 - Levantar la base: `docker compose up -d --wait`
+- Migrar (crea el rol `pos_app`): `dotnet run --project src/Host/Pos.Server -- migrate`
 - Ver estado: `docker compose ps`
 - Detenerla: `docker compose down` (conserva los datos; `-v` los borra)
 - Arrancar el servidor: `dotnet run --project src/Host/Pos.Server` (http://localhost:5080/health)
